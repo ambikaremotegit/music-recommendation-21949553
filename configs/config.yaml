@@ -1,0 +1,39 @@
+data:
+  raw_data_path: "data/raw"
+  processed_data_path: "data/processed"
+  external_data_path: "data/external"
+  test_size: 0.2
+  validation_size: 0.1
+  random_state: 42
+
+kaggle:
+  dataset_name: ""  # To be specified if needed
+  # Note: Music datasets should be downloaded manually
+  
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_path: "logs/app.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+preprocessing:
+  missing_value_strategy: "median"  # Options: mean, median, forward_fill, drop
+  categorical_encoding: "one_hot"  # Options: one_hot, label
+  scaling_method: "standard"  # Options: standard, minmax
+  handle_skewed: true
+  polynomial_features: false
+  interaction_features: false
+
+validation:
+  required_columns: []  # To be specified based on dataset
+  min_rows: 100
+  max_missing_percentage: 0.5
+  check_duplicates: true
+  check_outliers: true
+
+features:
+  temporal_features: true
+  binning: false
+  polynomial_degree: 2
+

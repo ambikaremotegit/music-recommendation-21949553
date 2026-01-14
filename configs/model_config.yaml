@@ -1,0 +1,62 @@
+age_model:
+  architecture: "custom_cnn"
+  input_shape: [224, 224, 3]
+  conv_blocks: 5
+  filters: [64, 128, 256, 512, 512]
+  dense_layers: [512, 256]
+  dropout_rate: 0.5
+  use_batch_norm: true
+  use_residual: false
+  learning_rate: 0.001
+  optimizer: "adam"
+
+emotion_model:
+  architecture: "custom_cnn"
+  input_shape: [48, 48, 1]
+  num_classes: 7
+  conv_blocks: 5
+  filters: [64, 128, 256, 512, 512]
+  dense_layers: [1024, 512]
+  dropout_rate: 0.5
+  use_batch_norm: true
+  use_attention: false
+  learning_rate: 0.001
+  optimizer: "adam"
+
+training:
+  batch_size: 16  # Optimized for CPU-only with memory reserved for system usage
+  epochs: 100
+  learning_rate: 0.001
+  early_stopping_patience: 15
+  reduce_lr_patience: 5
+  optimizer: "adam"
+  max_samples_per_dataset: 8000  # Reduced to leave memory for system usage
+  max_total_samples: 12000  # Reduced to leave memory for system usage
+  
+data_augmentation:
+  rotation_range: 15
+  width_shift_range: 0.1
+  height_shift_range: 0.1
+  zoom_range: 0.1
+  horizontal_flip: true
+  brightness_range: [0.8, 1.2]
+  fill_mode: "nearest"
+  shear_range: 0.1
+
+# Transfer learning and hyperparameter tuning disabled for CPU-only training
+# Uncomment if needed (will increase training time significantly)
+# transfer_learning:
+#   base_models: ["resnet50", "mobilenetv2", "efficientnetb0"]
+#   freeze_base: true
+#   fine_tune_layers: 0
+
+# hyperparameter_tuning:
+#   n_trials: 50
+#   study_name: "model_optimization"
+#   direction: "minimize"
+
+mlflow:
+  tracking_uri: null  # null = local file store
+  experiment_name: "Age_Emotion_Detection"
+  autolog: false  # Disabled to reduce memory usage and overhead
+

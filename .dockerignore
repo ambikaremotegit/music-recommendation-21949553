@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Data (will be mounted as volume - keep structure but not actual data)
+data/raw/age_datasets/**/*
+data/raw/emotion_datasets/**/*
+!data/raw/.gitkeep
+
+# Models (will be mounted as volume)
+models/**/*
+!models/.gitkeep
+
+# Logs (will be mounted as volume)
+logs/**/*
+!logs/.gitkeep
+
+# MLflow
+mlruns/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Test files
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary files
+*.tmp
+*.log
+*.bak

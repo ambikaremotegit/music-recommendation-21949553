@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  age-model-training:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: age-detection-training
+    image: age-detection-model:latest
+    
+    # CPU-only configuration
+    deploy:
+      resources:
+        limits:
+          cpus: '4'  # Limit CPU usage (adjust based on your system)
+          memory: 12G  # Limit memory (adjust based on your system)
+        reservations:
+          cpus: '2'  # Reserve minimum CPUs
+          memory: 8G  # Reserve minimum memory
+    
+    # Mount volumes for data persistence
+    volumes:
+      # Mount data directory (read-only for training data)
+      - ./data/raw:/app/data/raw:ro
+      # Mount models directory (read-write for saving models)
+      - ./models:/app/models
+      # Mount logs directory (read-write for logs)
+      - ./logs:/app/logs
+      # Mount configs (read-only)
+      - ./configs:/app/configs:ro
+    
+    # Environment variables
+    environment:
+      - CUDA_VISIBLE_DEVICES=-1
+      - TF_CPP_MIN_LOG_LEVEL=2
+      - PYTHONUNBUFFERED=1
+    
+    # Keep container running
+    restart: unless-stopped
+    
+    # Override command if needed
+    # To train only age model: command: ["python", "scripts/train_age_model_only.py"]
+    # To train both models: command: ["python", "scripts/train_models.py"] (default)
+    
+    # Resource limits (alternative to deploy.resources for older docker-compose)
+    # mem_limit: 12g
+    # cpus: 4
